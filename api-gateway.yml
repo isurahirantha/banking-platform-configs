@@ -1,0 +1,20 @@
+# ==========================================
+# GATEWAY SERVICE CONFIG
+# ==========================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+logging:
+  level:
+    root: DEBUG   # overrides global
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

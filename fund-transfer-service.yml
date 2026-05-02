@@ -1,0 +1,10 @@
+# ==========================================
+# FUND SERVICE CONFIG
+# ==========================================
+
+server:
+  port: 8084
+
+spring:
+  application:
+    name: fund-transfer-service

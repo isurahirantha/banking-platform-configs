@@ -1,0 +1,20 @@
+# ==========================================
+# AUDIT SERVICE CONFIG
+# ==========================================
+
+server:
+  port: 8088
+
+spring:
+  application:
+    name: audit-service
+
+logging:
+  level:
+    root: DEBUG   # overrides global
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

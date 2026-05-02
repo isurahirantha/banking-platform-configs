@@ -1,0 +1,10 @@
+# ==========================================
+# BILL SERVICE CONFIG
+# ==========================================
+
+server:
+  port: 8085
+
+spring:
+  application:
+    name: bill-payment-service

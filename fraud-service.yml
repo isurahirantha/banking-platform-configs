@@ -1,0 +1,10 @@
+# ==========================================
+# FRUAD SERVICE CONFIG
+# ==========================================
+
+server:
+  port: 8089
+
+spring:
+  application:
+    name: fraud-service

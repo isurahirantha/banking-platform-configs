@@ -1,0 +1,10 @@
+# ==========================================
+# AUDIT SERVICE CONFIG
+# ==========================================
+
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
