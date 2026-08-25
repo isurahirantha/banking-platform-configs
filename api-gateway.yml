@@ -8,6 +8,66 @@ server:
 spring:
   application:
     name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth-service/**
+            - Method=GET,POST
+
+        - id: customer-service
+          uri: lb://customer-service
+          predicates:
+            - Path=/api/v1/customer-service/**
+            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
+
+        - id: account-service
+          uri: lb://account-service
+          predicates:
+            - Path=/api/v1/account-service/**
+            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
+
+        - id: fund-transfer-service
+          uri: lb://fund-transfer-service
+          predicates:
+            - Path=/api/v1/fund-transfer-service/**
+            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
+
+        - id: bill-payment-service
+          uri: lb://bill-payment-service
+          predicates:
+            - Path=/api/v1/bill-payment-service/**
+            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
+
+        - id: card-service
+          uri: lb://card-service
+          predicates:
+            - Path=/api/v1/card-service/**
+            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
+
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/v1/notification-service/**
+            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
+
+        - id: audit-service
+          uri: lb://audit-service
+          predicates:
+            - Path=/api/v1/audit-service/**
+            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
+
+        - id: fraud-service
+          uri: lb://fraud-service
+          predicates:
+            - Path=/api/v1/fraud-service/**
+            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
 
 logging:
   level:
