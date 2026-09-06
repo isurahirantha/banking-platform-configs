@@ -8,10 +8,37 @@ server:
 spring:
   application:
     name: customer-service
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+      file-size-threshold: 2MB
+      location: /tmp/uploads
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:customer_service}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://${AUTH0_DOMAIN:dev-isurahirantha.us.auth0.com}/
 
 logging:
   level:
-    root: DEBUG   # overrides global
+    root: DEBUG
+    org.springframework.security: DEBUG
 
 management:
   endpoints:

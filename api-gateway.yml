@@ -8,6 +8,13 @@ server:
 spring:
   application:
     name: api-gateway
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://${AUTH0_DOMAIN:dev-isurahirantha.us.auth0.com}/
+
   cloud:
     gateway:
       discovery:
