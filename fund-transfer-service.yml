@@ -1,4 +1,4 @@
-# ==============================================================================
+﻿# ==============================================================================
 # FUND TRANSFER SERVICE CONFIGURATION (fund-transfer-service.yml)
 # ==============================================================================
 
@@ -41,7 +41,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: https://${AUTH0_DOMAIN:your-auth0-domain.auth0.com}/
+          issuer-uri: https://${AUTH0_DOMAIN:dev-isurahirantha.us.auth0.com}/
 
 springdoc:
   api-docs:
