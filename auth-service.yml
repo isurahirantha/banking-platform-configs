@@ -1,9 +1,9 @@
-# ==========================================
-# AUTH SERVICE CONFIG
-# ==========================================
+# ==============================================================================
+# AUTH SERVICE CONFIGURATION (auth-service.yml)
+# ==============================================================================
 
 server:
-  port: 8081
+  port: ${SERVER_PORT:8081}
 
 spring:
   application:
@@ -24,8 +24,3 @@ auth0:
     client-id: ${AUTH0_M2M_CLIENT_ID:your-management-client-id}
     client-secret: ${AUTH0_M2M_CLIENT_SECRET:your-management-client-secret}
     audience: https://${AUTH0_DOMAIN:your-auth0-domain.auth0.com}/api/v2/
-
-logging:
-  level:
-    root: DEBUG
-    org.springframework.security: DEBUG

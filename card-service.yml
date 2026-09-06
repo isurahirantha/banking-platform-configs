@@ -1,30 +1,37 @@
-# ==========================================
-# GLOBAL CONFIGURATION (ALL SERVICES)
-# ==========================================
+# ==============================================================================
+# CARD SERVICE CONFIGURATION (card-service.yml)
+# ==============================================================================
 
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
-    register-with-eureka: true
-    fetch-registry: true
-
-  instance:
-    prefer-ip-address: true
+server:
+  port: ${SERVER_PORT:8086}
 
 spring:
-  cloud:
-    inetutils:
-      ignored-interfaces:
-        - docker0
-        - veth.*
+  application:
+    name: card-service
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,refresh
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:banking_card}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
 
-logging:
-  level:
-    root: INFO
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://${AUTH0_DOMAIN:your-auth0-domain.auth0.com}/
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs

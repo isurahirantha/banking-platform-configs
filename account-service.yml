@@ -1,20 +1,40 @@
-# ==========================================
-# ACCOUNT SERVICE CONFIG
-# ==========================================
+# ==============================================================================
+# ACCOUNT SERVICE CONFIGURATION (account-service.yml)
+# ==============================================================================
 
 server:
-  port: 8083
+  port: ${SERVER_PORT:8083}
 
 spring:
   application:
     name: account-service
 
-logging:
-  level:
-    root: DEBUG   # overrides global
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:banking_account}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "*"
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://${AUTH0_DOMAIN:your-auth0-domain.auth0.com}/
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs

@@ -1,10 +1,37 @@
-# ==========================================
-# BILL SERVICE CONFIG
-# ==========================================
+# ==============================================================================
+# BILL PAYMENT SERVICE CONFIGURATION (bill-payment-service.yml)
+# ==============================================================================
 
 server:
-  port: 8085
+  port: ${SERVER_PORT:8085}
 
 spring:
   application:
     name: bill-payment-service
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:banking_billpay}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://${AUTH0_DOMAIN:your-auth0-domain.auth0.com}/
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs

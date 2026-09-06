@@ -1,9 +1,9 @@
-# ==========================================
-# GATEWAY SERVICE CONFIG
-# ==========================================
+﻿# ==============================================================================
+# API GATEWAY CONFIGURATION (api-gateway.yml)
+# ==============================================================================
 
 server:
-  port: 8080
+  port: ${SERVER_PORT:8080}
 
 spring:
   application:
@@ -26,62 +26,66 @@ spring:
           uri: lb://auth-service
           predicates:
             - Path=/api/v1/auth-service/**
-            - Method=GET,POST
 
         - id: customer-service
           uri: lb://customer-service
           predicates:
             - Path=/api/v1/customer-service/**
-            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
 
         - id: account-service
           uri: lb://account-service
           predicates:
             - Path=/api/v1/account-service/**
-            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
 
         - id: fund-transfer-service
           uri: lb://fund-transfer-service
           predicates:
             - Path=/api/v1/fund-transfer-service/**
-            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
 
         - id: bill-payment-service
           uri: lb://bill-payment-service
           predicates:
             - Path=/api/v1/bill-payment-service/**
-            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
 
         - id: card-service
           uri: lb://card-service
           predicates:
             - Path=/api/v1/card-service/**
-            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
 
         - id: notification-service
           uri: lb://notification-service
           predicates:
             - Path=/api/v1/notification-service/**
-            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
 
         - id: audit-service
           uri: lb://audit-service
           predicates:
             - Path=/api/v1/audit-service/**
-            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
 
         - id: fraud-service
           uri: lb://fraud-service
           predicates:
             - Path=/api/v1/fraud-service/**
-            - Method=GET,POST,PUT,DELETE,PATCH,OPTIONS
 
-logging:
-  level:
-    root: DEBUG   # overrides global
-
-management:
-  endpoints:
-    web:
-      exposure:
-        include: "*"
+springdoc:
+  swagger-ui:
+    path: /swagger-ui/index.html
+    urls:
+      - name: Customer Service
+        url: /api/v1/customer-service/v3/api-docs
+      - name: Auth Service
+        url: /api/v1/auth-service/v3/api-docs
+      - name: Account Service
+        url: /api/v1/account-service/v3/api-docs
+      - name: Fund Transfer Service
+        url: /api/v1/fund-transfer-service/v3/api-docs
+      - name: Bill Payment Service
+        url: /api/v1/bill-payment-service/v3/api-docs
+      - name: Card Service
+        url: /api/v1/card-service/v3/api-docs
+      - name: Notification Service
+        url: /api/v1/notification-service/v3/api-docs
+      - name: Audit Service
+        url: /api/v1/audit-service/v3/api-docs
+      - name: Fraud Service
+        url: /api/v1/fraud-service/v3/api-docs
